@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>admin · متجر الكوفات</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#f7f2e8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300235d'/%3E%3Crect x='7' y='9' width='18' height='12' rx='2' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Crect x='14' y='22' width='4' height='2' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-inline" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M10 20h4M12 16v4"/></svg></span><span class="brand-name">متجر الكوفات</span>
+        </a>
+      <a class="call" href="../">الموقع</a>
+    </div>
+  </header>
+
+  <main class="wrap admin">
+
+    <!-- بوابة كلمة السر -->
+    <section id="gate" class="gate">
+      <div class="panel">
+
+        <!-- أول مرة: تحديد كلمة السر -->
+        <div id="setup-view" hidden>
+          <h1>اختار كلمة سر</h1>
+          <p>دي أول مرة تفتح الصفحة، فاختار كلمة سر تحميها. هتحتاجها كل مرة تيجي تغيّر الأسعار.</p>
+          <form id="setup-form" autocomplete="off">
+            <div class="field">
+              <label for="np1">كلمة السر الجديدة</label>
+              <input id="np1" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+              <p class="hint">8 حروف على الأقل.</p>
+            </div>
+            <div class="field">
+              <label for="np2">اكتبها تاني</label>
+              <input id="np2" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="setup-btn">احفظ كلمة السر</button>
+          </form>
+        </div>
+
+        <!-- بعد كده: الدخول -->
+        <div id="lock-view" hidden>
+          <h1>لوحة الإدارة</h1>
+          <p>اكتب كلمة السر عشان تشوف المنتجات والأسعار وتعدّلهم.</p>
+          <form id="lock-form" autocomplete="off">
+            <div class="field">
+              <label for="pw">كلمة السر</label>
+              <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="lock-btn">دخول</button>
+          </form>
+          <p class="note">لو نسيت كلمة السر، مش هتقدر تدخل — لازم تطلب إعادة تعيين.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- المحرّر: بيظهر بعد الدخول بس -->
+    <section id="editor" hidden>
+      <h1>لوحة الإدارة</h1>
+      <p class="lead">غيّر السعر اللي جنب أي منتج، وبعدين اضغط <strong>احفظ الأسعار</strong>. الموقع بياخد الأسعار الجديدة على طول.</p>
+
+      <div class="panel">
+        <h2 id="updated">بنحمّل الأسعار...</h2>
+        <div id="rows" class="price-rows"></div>
+        <button type="button" class="btn btn-primary btn-block" id="save">احفظ الأسعار</button>
+        <p class="note">اكتب الرقم بس، من غير «ج.م» ولا فواصل. أقل سعر مسموح 50 وأكبر سعر 1,000,000.</p>
+      </div>
+
+      <div class="panel">
+        <h2>المنتجات</h2>
+        <p class="note" id="products-status">بنحمّل المنتجات...</p>
+        <div class="review-admin" id="products-list"></div>
+
+        <h3 class="admin-sub">أضف منتج</h3>
+        <form id="add-form" autocomplete="off">
+          <div class="field">
+            <label for="ap-name">اسم المنتج</label>
+            <input id="ap-name" type="text" maxlength="60" placeholder="مثال: كوفات شاشة 40 بوصة">
+          </div>
+          <div class="field">
+            <label for="ap-size">المقاس</label>
+            <input id="ap-size" type="text" maxlength="30" placeholder="مثال: 40 بوصة">
+          </div>
+          <div class="field">
+            <label for="ap-specs">الوصف القصير</label>
+            <input id="ap-specs" type="text" maxlength="80" placeholder="مثال: غطاء كامل للشاشة">
+          </div>
+          <div class="field">
+            <label for="ap-details">تفاصيل (كل سطر مواصفة)</label>
+            <textarea id="ap-details" maxlength="800" rows="3" placeholder="اكتب كل مواصفة في سطر لوحدها، مثال:
+قماش مقاوم للتراب
+يتثبت بمشابك
+متاح بكل المقاسات"></textarea>
+            <p class="hint">دي اللي تظهر في صفحة المنتج تحت المواصفات. سيبها فاضية لو مش عايز حاجة زيادة.</p>
+          </div>
+          <div class="field">
+            <label for="ap-price">السعر (ج.م)</label>
+            <input id="ap-price" type="text" inputmode="numeric" placeholder="1000">
+          </div>
+          <div class="field">
+            <label for="ap-group">المجموعة</label>
+            <select id="ap-group"></select>
+          </div>
+          <div class="field">
+            <label for="ap-category">التصنيف</label>
+            <select id="ap-category"></select>
+            <p class="hint">جديد ولا مستعمل ولا أي تصنيف بتعمله من تحت.</p>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="add-btn">أضف المنتج</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>التصنيفات</h2>
+        <p class="note">التصنيفات دي هي اللي بتظهر للعميل في الموقع فوق المنتجات، زي جديد ومستعمل. أول تصنيف في القائمة هو الافتراضي لأي منتج جديد.</p>
+        <div id="cat-list" class="review-admin"></div>
+        <form id="cat-form" autocomplete="off">
+          <div class="field">
+            <label for="cat-name">اسم تصنيف جديد</label>
+            <input id="cat-name" type="text" maxlength="30" placeholder="مثال: مستعمل">
+          </div>
+          <button type="submit" class="btn btn-quiet btn-block" id="cat-add">أضف التصنيف</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>سياسات المحل</h2>
+        <p class="note">النصوص دي هي اللي بتظهر للعميل في صفحة «السياسات» اللي في آخر الموقع. عدّل اللي تحبه، والتعديل بيتحفظ لوحده وبعدين بيتقالك إنه اتحفظ. سيب سطر فاضي بين كل فقرة والتانية.</p>
+        <p class="note" id="policies-status"></p>
+        <div id="policies-editor"></div>
+      </div>
+
+      <div class="panel">
+        <h2>تقييمات العملاء</h2>
+        <p class="note" id="reviews-status">بنحمّل التقييمات...</p>
+        <div class="review-admin" id="reviews-list"></div>
+      </div>
+
+      <div class="panel">
+        <div id="change-open">
+          <button type="button" class="btn btn-quiet btn-sm" id="change-btn">تغيير كلمة السر</button>
+        </div>
+        <form id="change-form" autocomplete="off" hidden>
+          <h2>تغيير كلمة السر</h2>
+          <div class="field">
+            <label for="cp1">كلمة السر الجديدة</label>
+            <input id="cp1" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+            <p class="hint">8 حروف على الأقل.</p>
+          </div>
+          <div class="field">
+            <label for="cp2">اكتبها تاني</label>
+            <input id="cp2" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="change-save">احفظ كلمة السر الجديدة</button>
+        </form>
+      </div>
+
+      <div class="pw-tools">
+        <a href="#" id="lock-now">اقفل الصفحة</a>
+      </div>
+    </section>
+
+    <p class="msg status" id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>متجر الكوفات · كوفات شاشات ومونيتورات</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // نفس رابط استقبال الطلبات اللي في js/site.js
+      var ENDPOINT = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+
+      // نفس عدد لفات التشفير اللي في Apps Script
+      var ITER = 150000;
+
+      var gateEl = document.getElementById('gate');
+      var setupView = document.getElementById('setup-view');
+      var lockView = document.getElementById('lock-view');
+      var editorEl = document.getElementById('editor');
+      var rowsEl = document.getElementById('rows');
+      var statusEl = document.getElementById('status');
+      var updatedEl = document.getElementById('updated');
+      var saveEl = document.getElementById('save');
+      var reviewsStatusEl = document.getElementById('reviews-status');
+      var reviewsListEl = document.getElementById('reviews-list');
+      var productsStatusEl = document.getElementById('products-status');
+      var productsListEl = document.getElementById('products-list');
+      var addForm = document.getElementById('add-form');
+      var addBtn = document.getElementById('add-btn');
+      var groupSel = document.getElementById('ap-group');
+      var catSel = document.getElementById('ap-category');
+      var catListEl = document.getElementById('cat-list');
+      var catForm = document.getElementById('cat-form');
+      var catNameEl = document.getElementById('cat-name');
+      var policiesEditorEl = document.getElementById('policies-editor');
+      var policiesStatusEl = document.getElementById('policies-status');
+      var policiesLoaded = false;
+
+      var salt = '';
+      // الهاش المشتق من كلمة السر — في الذاكرة بس، مش بيتخزن في المتصفح
+      var authHash = '';
+      var products = [];
+      var categories = [];
+      var busy = false;
+
+      function say(text, kind) {
+        statusEl.className = 'msg status show ' + (kind || '');
+        statusEl.textContent = text;
+      }
+
+      function clearSay() {
+        statusEl.className = 'msg status';
+        statusEl.textContent = '';
+      }
+
+      function money(n) {
+        return Number(n).toLocaleString('en-US');
+      }
+
+      function clearInputs(ids) {
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById(ids[i]);
+          if (el) el.value = '';
+        }
+      }
+
+      // ---------- التشفير ----------
+
+      function toHex(bytes) {
+        var out = '';
+        for (var i = 0; i < bytes.length; i++) {
+          var h = bytes[i].toString(16);
+          out += h.length === 1 ? '0' + h : h;
+        }
+        return out;
+      }
+
+      function fromHex(hex) {
+        var bytes = new Uint8Array(hex.length / 2);
+        for (var i = 0; i < bytes.length; i++) {
+          bytes[i] = parseInt(hex.substr(i * 2, 2), 16);
+        }
+        return bytes;
+      }
+
+      function randomSalt() {
+        var bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        return toHex(bytes);
+      }
+
+      function canHash() {
+        return !!(window.crypto && window.crypto.subtle && window.TextEncoder && window.crypto.getRandomValues);
+      }
+
+      // بيحوّل كلمة السر لهاش. كلمة السر نفسها مش بتتبعت ولا بتتخزن.
+      function derive(password, saltHex, iterations) {
+        var enc = new TextEncoder();
+        return window.crypto.subtle
+          .importKey('raw', enc.encode(password), { name: 'PBKDF2' }, false, ['deriveBits'])
+          .then(function (key) {
+            return window.crypto.subtle.deriveBits(
+              { name: 'PBKDF2', salt: fromHex(saltHex), iterations: iterations, hash: 'SHA-256' },
+              key,
+              256
+            );
+          })
+          .then(function (bits) {
+            return toHex(new Uint8Array(bits));
+          });
+      }
+
+      // ---------- الاتصال بـ Apps Script ----------
+
+      function post(body) {
+        return fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(body)
+        }).then(function (response) {
+          return response.ok ? response.json() : null;
+        });
+      }
+
+      // ---------- الشاشات ----------
+
+      function showGate(which) {
+        gateEl.hidden = false;
+        editorEl.hidden = true;
+        setupView.hidden = which !== 'setup';
+        lockView.hidden = which !== 'lock';
+      }
+
+      function showEditor() {
+        gateEl.hidden = true;
+        editorEl.hidden = false;
+      }
+
+      function lockOut(message) {
+        authHash = '';
+        products = [];
+        rowsEl.innerHTML = '';
+        clearInputs(['pw', 'np1', 'np2', 'cp1', 'cp2']);
+        showGate('lock');
+        if (message) say(message, 'msg-warn');
+      }
+
+      function render() {
+        var html = '';
+        var lastGroup = '';
+        products.forEach(function (p) {
+          if (p.group && p.group !== lastGroup) {
+            html += '<p class="price-group">' + p.group + '</p>';
+            lastGroup = p.group;
+          }
+          html +=
+            '<label class="price-row" for="p-' + p.id + '">' +
+            '<span class="price-name">' + p.name +
+            '<small>' + (p.specs || '') + '</small></span>' +
+            '<span class="price-input">' +
+            '<input id="p-' + p.id + '" data-id="' + p.id + '" type="text" inputmode="numeric" ' +
+            'value="' + money(p.price) + '" autocomplete="off">' +
+            '<span class="price-unit">ج.م</span>' +
+            '</span>' +
+            '</label>';
+        });
+        rowsEl.innerHTML = html;
+        rowsEl.querySelectorAll('input').forEach(function (input) {
+          input.addEventListener('input', clearSay);
+        });
+      }
+
+      function takeProducts(data) {
+        products = data.products;
+        if (data.categories && data.categories.length) categories = data.categories;
+        render();
+        renderProducts();
+        updatedEl.textContent = 'آخر تحديث: ' + (data.updated || '—');
+        saveEl.disabled = false;
+        showEditor();
+        loadReviewsAdmin();
+        loadPoliciesAdmin();
+      }
+
+      // ---------- سياسات المحل ----------
+
+      var POLICY_KEYS = ['exchange', 'warranty', 'delivery', 'privacy', 'terms'];
+      var POLICY_LIMIT = 4000;
+
+      function escHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function policySay(text, kind) {
+        if (!policiesStatusEl) return;
+        policiesStatusEl.className = 'note';
+        policiesStatusEl.style.color =
+          kind === 'msg-error' ? 'var(--danger)' : kind === 'msg-ok' ? '#1c7c4a' : '';
+        policiesStatusEl.textContent = text;
+      }
+
+      function loadPoliciesAdmin() {
+        if (policiesLoaded || !policiesEditorEl) return;
+        policiesLoaded = true;
+        fetch(ENDPOINT + '?action=policies&t=' + Date.now(), { cache: 'no-store' })
+          .then(function (response) {
+            return response.ok ? response.json() : null;
+          })
+          .then(function (data) {
+            if (!data || data.ok === false || !data.policies) {
+              policySay('مش قادرين نحمّل السياسات دلوقتي. جرّب تحدّث الصفحة.', 'msg-error');
+              return;
+            }
+            renderPoliciesEditor(data.policies);
+          })
+          .catch(function () {
+            policySay('النت مش واصل. جرّب تحدّث الصفحة.', 'msg-error');
+          });
+      }
+
+      function savePolicy(key, body, onSaved) {
+        if (!authHash) return;
+        policySay('بنحفظ…', '');
+        post({ action: 'set-policy', hash: authHash, key: key, body: body })
+          .then(function (data) {
+            if (!data) {
+              policySay('مش قادرين نوصل للسيرفر. جرّب تاني.', 'msg-error');
+              return;
+            }
+            if (data.ok) {
+              onSaved(body);
+              policySay('اتحفظ. الموقع بياخده على طول.', 'msg-ok');
+            } else if (data.auth === false) {
+              policySay('كلمة السر بطلت. اقفل الصفحة وادخل تاني.', 'msg-error');
+            } else {
+              policySay(data.error || 'مش اتحفظ. جرّب تاني.', 'msg-error');
+            }
+          })
+          .catch(function () {
+            policySay('النت مش واصل. جرّب تاني.', 'msg-error');
+          });
+      }
+
+      function renderPoliciesEditor(policies) {
+        policiesEditorEl.innerHTML = '';
+        POLICY_KEYS.forEach(function (key) {
+          var item = (policies && policies[key]) || { title: '', body: '' };
+          var box = document.createElement('div');
+          box.className = 'policy-edit';
+          box.innerHTML =
+            '<label class="policy-edit-label" for="pol-' + key + '">' + escHtml(item.title || key) + '</label>' +
+            '<textarea id="pol-' + key + '" rows="7" maxlength="' + POLICY_LIMIT + '" data-policy="' + key + '"></textarea>' +
+            '<p class="hint policy-edit-hint">' + POLICY_LIMIT + ' حرف كحد أقصى. التعديل بيتحفظ لوحده بعد ما تبطّل كتابة بلحظة.</p>';
+          policiesEditorEl.appendChild(box);
+
+          var area = box.querySelector('textarea');
+          area.value = item.body || '';
+          var saved = area.value;
+          var timer = null;
+
+          var commit = function () {
+            clearTimeout(timer);
+            var value = area.value.replace(/\s+$/, '');
+            if (value === saved) return;
+            if (!value) {
+              policySay('نص السياسة مش ينفع يبقى فاضي. اكتب حاجة قبل ما تسيبه.', 'msg-error');
+              return;
+            }
+            savePolicy(key, value, function (stored) {
+              saved = stored;
+            });
+          };
+
+          area.addEventListener('input', function () {
+            clearTimeout(timer);
+            if (area.value.replace(/\s+$/, '') === saved) return;
+            timer = setTimeout(commit, 900);
+          });
+          area.addEventListener('blur', commit);
+        });
+      }
+
+      // ---------- أول ما الصفحة تفتح ----------
+
+      function boot() {
+        clearSay();
+        if (!canHash()) {
+          say('المتصفح ده مش بيدعم التشفير اللي محتاجينه. افتح الصفحة من متصفح حديث.', 'msg-error');
+          return;
+        }
+        fetch(ENDPOINT + '?action=auth&t=' + Date.now(), { cache: 'no-store' })
+          .then(function (response) {
+            return response.ok ? response.json() : null;
+          })
+          .then(function (data) {
+            if (!data || !data.ok) {
+              say('مش قادرين نوصل للصفحة دلوقتي. جرّب تحدّث بعد شوية.', 'msg-error');
+              return;
+            }
+            if (data.hasPassword) {
+              salt = data.salt;
+              showGate('lock');
+            } else {
+              showGate('setup');
+            }
+          })
+          .catch(function () {
+            say('النت مش واصل. جرّب تحدّث الصفحة.', 'msg-error');
+          });
+      }
+
+      // ---------- تحديد كلمة السر أول مرة ----------
+
+      document.getElementById('setup-form').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (busy) return;
+
+        var first = document.getElementById('np1').value;
+        var second = document.getElementById('np2').value;
+
+        if (first.length < 8) {
+          say('كلمة السر لازم تكون 8 حروف على الأقل.', 'msg-error');
+          return;
+        }
+        if (first !== second) {
+          say('كلمتين السر مش زي بعض.', 'msg-error');
+          return;
+        }
+
+        busy = true;
+        var btn = document.getElementById('setup-btn');
+        btn.disabled = true;
+        say('بنجهّز كلمة السر...', '');
+
+        var newSalt = randomSalt();
+        derive(first, newSalt, ITER)
+          .then(function (hash) {
+            return post({ action: 'set-password', salt: newSalt, hash: hash, iter: ITER }).then(function (data) {
+              clearInputs(['np1', 'np2']);
+              if (data && data.ok) {
+                salt = newSalt;
+                authHash = hash;
+                say('اتحفظت كلمة السر. خد بالك منها.', 'msg-ok');
+                return fetch(ENDPOINT + '?t=' + Date.now(), { cache: 'no-store' })
+                  .then(function (response) {
+                    return response.ok ? response.json() : null;
+                  })
+                  .then(function (list) {
+                    if (list && list.ok && list.products && list.products.length) {
+                      takeProducts(list);
+                    } else {
+                      say('اتحفظت كلمة السر، بس مش قادرين نحمّل الأسعار. جرّب تحدّث.', 'msg-warn');
+                    }
+                  });
+              }
+              say((data && data.error) || 'مش قادرين نحفظ كلمة السر. جرّب تاني.', 'msg-error');
+            });
+          })
+          .catch(function () {
+            say('حصل خطأ. جرّب تاني.', 'msg-error');
+          })
+          .then(function () {
+            busy = false;
+            btn.disabled = false;
+          });
+      });
+
+      // ---------- الدخول بكلمة السر ----------
+
+      document.getElementById('lock-form').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (busy) return;
+
+        var password = document.getElementById('pw').value;
+        if (!password) {
+          say('اكتب كلمة السر.', 'msg-error');
+          return;
+        }
+
+        busy = true;
+        var btn = document.getElementById('lock-btn');
+        btn.disabled = true;
+        say('بنتأكد...', '');
+
+        derive(password, salt, ITER)
+          .then(function (hash) {
+            return post({ action: 'verify-password', hash: hash }).then(function (data) {
+              clearInputs(['pw']);
+              if (data && data.ok && data.products && data.products.length) {
+                authHash = hash;
+                clearSay();
+                takeProducts(data);
+              } else {
+                say((data && data.error) || 'كلمة السر غلط.', 'msg-error');
+              }
+            });
+          })
+          .catch(function () {
+            say('حصل خطأ. جرّب تاني.', 'msg-error');
+          })
+          .then(function () {
+            busy = false;
+            btn.disabled = false;
+          });
+      });
+
+      // ---------- إدارة التقييمات ----------
+      // التقييم بيظهر على الموقع على طول، والشاشة دي بتخليك
+      // تحذف أي تقييم مش عاجبك.
+
+      function reviewDate(value) {
+        if (!value) return '';
+        var d = new Date(value);
+        if (isNaN(d.getTime())) return String(value);
+        var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+        var dd = ('0' + d.getDate()).slice(-2);
+        return dd + '/' + mm + '/' + d.getFullYear();
+      }
+
+      function reviewStars(n) {
+        var out = '';
+        for (var i = 1; i <= 5; i++) {
+          out += i <= n ? '★' : '☆';
+        }
+        return out;
+      }
+
+      function adminReviewNode(review) {
+        var box = document.createElement('div');
+        box.className = 'admin-review';
+
+        var head = document.createElement('div');
+        head.className = 'admin-review-head';
+
+        var name = document.createElement('span');
+        name.className = 'admin-review-name';
+        name.textContent = review.name;
+
+        var meta = document.createElement('span');
+        meta.className = 'admin-review-meta';
+        meta.setAttribute('dir', 'ltr');
+
+        var starsEl = document.createElement('span');
+        starsEl.className = 'stars';
+        starsEl.setAttribute('aria-label', review.stars + ' من 5');
+        for (var s = 1; s <= 5; s++) {
+          var one = document.createElement('span');
+          one.className = s <= review.stars ? 'star on' : 'star';
+          one.textContent = '★';
+          starsEl.appendChild(one);
+        }
+        meta.appendChild(starsEl);
+
+        var when = document.createElement('span');
+        when.textContent = ' · ' + reviewDate(review.ts);
+        meta.appendChild(when);
+
+        head.appendChild(name);
+        head.appendChild(meta);
+
+        var text = document.createElement('p');
+        text.className = 'admin-review-text';
+        text.textContent = review.comment;
+
+        var actions = document.createElement('div');
+        actions.className = 'admin-review-actions';
+
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn btn-quiet btn-sm';
+        del.textContent = 'احذف التقييم';
+        del.setAttribute('data-review-act', 'delete');
+        del.setAttribute('data-id', review.id);
+        actions.appendChild(del);
+
+        box.appendChild(head);
+        box.appendChild(text);
+        box.appendChild(actions);
+        return box;
+      }
+
+      function renderReviewsAdmin(data) {
+        reviewsListEl.innerHTML = '';
+
+        var reviews = (data && data.reviews) || [];
+        reviewsStatusEl.textContent = reviews.length
+          ? reviews.length + ' تقييم على الموقع. الأحدث فوق.'
+          : 'مفيش تقييمات لسه.';
+
+        if (!reviews.length) {
+          var none = document.createElement('p');
+          none.className = 'admin-empty';
+          none.textContent = 'أول ما حد يقيّم، هتلاقي التقييم هنا.';
+          reviewsListEl.appendChild(none);
+          return;
+        }
+
+        reviews.forEach(function (review) {
+          reviewsListEl.appendChild(adminReviewNode(review));
+        });
+      }
+
+      function loadReviewsAdmin() {
+        if (!authHash) return;
+        reviewsStatusEl.textContent = 'بنحمّل التقييمات...';
+        post({ action: 'reviews-admin', hash: authHash })
+          .then(function (data) {
+            if (!data || data.ok === false) {
+              reviewsStatusEl.textContent = (data && data.error) || 'التقييمات مجابتش.';
+              return;
+            }
+            renderReviewsAdmin(data);
+          })
+          .catch(function () {
+            reviewsStatusEl.textContent = 'التقييمات مجابتش. جرّب تحديث الصفحة.';
+          });
+      }
+
+      function deleteReview(id) {
+        post({ action: 'review-delete', hash: authHash, id: id })
+          .then(function (data) {
+            if (data && data.ok === false) {
+              reviewsStatusEl.textContent = (data && data.error) || 'محصلش. جرّب تاني.';
+              return;
+            }
+            loadReviewsAdmin();
+          })
+          .catch(function () {
+            reviewsStatusEl.textContent = 'محصلش. جرّب تاني.';
+          });
+      }
+
+      reviewsListEl.addEventListener('click', function (event) {
+        var btn = event.target.closest ? event.target.closest('[data-review-act]') : null;
+        if (!btn) return;
+        deleteReview(btn.getAttribute('data-id'));
+      });
+
+      // ---------- إدارة المنتجات ----------
+      // المنتجات والأسعار في نفس المخزن، فأي إضافة أو حذف
+      // بيظهر على الموقع وفي الأسعار على طول.
+
+      function specLine(p) {
+        var parts = [];
+        if (p.size) parts.push(p.size);
+        if (p.specs) parts.push(p.specs);
+        return parts.join(' · ');
+      }
+
+      function fillGroups() {
+        var current = groupSel.value;
+        var seen = {};
+        var titles = [];
+        products.forEach(function (p) {
+          var title = String(p.group || '').trim() || 'منتجات';
+          if (!seen[title]) {
+            seen[title] = true;
+            titles.push(title);
+          }
+        });
+        if (!titles.length) titles.push('منتجات');
+
+        groupSel.innerHTML = '';
+        titles.forEach(function (title) {
+          var opt = document.createElement('option');
+          opt.value = title;
+          opt.textContent = title;
+          groupSel.appendChild(opt);
+        });
+        if (current && seen[current]) groupSel.value = current;
+      }
+
+      function productRow(p) {
+        var box = document.createElement('div');
+        box.className = 'admin-review';
+        box.setAttribute('data-row-id', p.id);
+        var available = p.available !== false;
+
+        var head = document.createElement('div');
+        head.className = 'admin-review-head';
+
+        var name = document.createElement('span');
+        name.className = 'admin-review-name';
+        name.textContent = p.name;
+
+        var meta = document.createElement('span');
+        meta.textContent = money(p.price) + ' ج.م';
+
+        head.appendChild(name);
+        head.appendChild(meta);
+
+        var savingTag = document.createElement('span');
+        savingTag.className = 'saving-tag';
+        savingTag.textContent = 'بيتحفظ…';
+        savingTag.hidden = !savingIds[String(p.id)];
+        head.appendChild(savingTag);
+
+        var text = document.createElement('p');
+        text.className = 'admin-review-text';
+        text.textContent = specLine(p) || p.group || '';
+
+        var actions = document.createElement('div');
+        actions.className = 'admin-review-actions';
+
+        var availBtn = document.createElement('button');
+        availBtn.type = 'button';
+        availBtn.className = 'btn btn-sm ' + (available ? 'btn-primary' : 'btn-quiet');
+        availBtn.textContent = available ? 'متوفر ✓' : 'غير متوفر ✕';
+        availBtn.setAttribute('data-avail-toggle', p.id);
+        actions.appendChild(availBtn);
+
+        var detBtn = document.createElement('button');
+        detBtn.type = 'button';
+        detBtn.className = 'btn btn-quiet btn-sm';
+        detBtn.textContent = p.details ? 'تعديل التفاصيل' : 'أضف تفاصيل';
+        detBtn.setAttribute('data-product-details', p.id);
+        actions.appendChild(detBtn);
+
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn btn-quiet btn-sm';
+        del.textContent = 'احذف المنتج';
+        del.setAttribute('data-product-del', p.id);
+        actions.appendChild(del);
+
+        box.appendChild(head);
+        box.appendChild(text);
+
+        var catRow = document.createElement('div');
+        catRow.className = 'admin-cat-row';
+        var catLabel = document.createElement('label');
+        catLabel.className = 'admin-cat-label';
+        catLabel.textContent = 'التصنيف';
+        var catSelect = document.createElement('select');
+        catSelect.className = 'admin-cat-select';
+        catSelect.setAttribute('data-cat-select', p.id);
+        categories.forEach(function (c) {
+          var opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = c.name;
+          catSelect.appendChild(opt);
+        });
+        if (categories.length) {
+          catSelect.value = String(p.category || categories[0].id);
+        }
+        catLabel.appendChild(catSelect);
+        catRow.appendChild(catLabel);
+        box.appendChild(catRow);
+        box.appendChild(actions);
+
+        var detBox = document.createElement('div');
+        detBox.className = 'details-box';
+        detBox.hidden = true;
+        detBox.setAttribute('data-details-box', p.id);
+        detBox.innerHTML =
+          '<label class="details-label" for="d-' + p.id + '">التفاصيل — كل سطر مواصفة</label>' +
+          '<textarea id="d-' + p.id + '" rows="4" maxlength="800" placeholder="سطر لكل مواصفة"></textarea>' +
+          '<div class="details-actions">' +
+          '<button type="button" class="btn btn-primary btn-sm" data-details-save="' + p.id + '">احفظ التفاصيل</button>' +
+          '<button type="button" class="btn btn-quiet btn-sm" data-details-clear="' + p.id + '">امسحها</button>' +
+          '</div>';
+        detBox.querySelector('textarea').value = p.details || '';
+        box.appendChild(detBox);
+        return box;
+      }
+
+      function renderProducts() {
+        productsListEl.innerHTML = '';
+        productsStatusEl.textContent = products.length
+          ? products.length + ' منتج ظاهر على الموقع دلوقتي.'
+          : 'مفيش منتجات.';
+
+        products.forEach(function (p) {
+          productsListEl.appendChild(productRow(p));
+        });
+        fillGroups();
+        fillCategorySelect();
+        renderCategories();
+      }
+
+      function fillCategorySelect() {
+        if (!catSel) return;
+        var current = catSel.value;
+        catSel.innerHTML = '';
+        categories.forEach(function (c) {
+          var opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = c.name;
+          catSel.appendChild(opt);
+        });
+        if (current) {
+          for (var i = 0; i < categories.length; i++) {
+            if (String(categories[i].id) === String(current)) catSel.value = current;
+          }
+        }
+      }
+
+      function renderCategories() {
+        if (!catListEl) return;
+        catListEl.innerHTML = '';
+        if (!categories.length) {
+          catListEl.innerHTML = '<p class="note">مفيش تصنيفات لسه.</p>';
+          return;
+        }
+        categories.forEach(function (c) {
+          var box = document.createElement('div');
+          box.className = 'admin-review';
+
+          var head = document.createElement('div');
+          head.className = 'admin-review-head';
+
+          var nameEl = document.createElement('span');
+          nameEl.className = 'admin-review-name';
+          nameEl.textContent = c.name;
+
+          var count = document.createElement('span');
+          var n = products.filter(function (p) {
+            var cat = String(p.category || (categories[0] && categories[0].id) || '');
+            return cat === String(c.id);
+          }).length;
+          count.textContent = n + ' منتج';
+
+          head.appendChild(nameEl);
+          head.appendChild(count);
+
+          var actions = document.createElement('div');
+          actions.className = 'admin-review-actions';
+
+          var renameBtn = document.createElement('button');
+          renameBtn.type = 'button';
+          renameBtn.className = 'btn btn-quiet btn-sm';
+          renameBtn.textContent = 'غيّر الاسم';
+          renameBtn.setAttribute('data-cat-rename', c.id);
+          actions.appendChild(renameBtn);
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-quiet btn-sm';
+          delBtn.textContent = 'احذف التصنيف';
+          delBtn.setAttribute('data-cat-del', c.id);
+          actions.appendChild(delBtn);
+
+          box.appendChild(head);
+          box.appendChild(actions);
+          catListEl.appendChild(box);
+        });
+      }
+
+      var savingIds = {};
+
+      function productById(id) {
+        for (var i = 0; i < products.length; i++) {
+          if (String(products[i].id) === String(id)) return products[i];
+        }
+        return null;
+      }
+
+      function setLocal(id, patch) {
+        var product = productById(id);
+        if (!product) return;
+        for (var key in patch) {
+          if (Object.prototype.hasOwnProperty.call(patch, key)) product[key] = patch[key];
+        }
+      }
+
+      function setSaving(id, on) {
+        if (on) savingIds[String(id)] = true;
+        else delete savingIds[String(id)];
+      }
+
+      function mergeServer(id, data) {
+        var server = null;
+        (data.products || []).forEach(function (p) {
+          if (String(p.id) === String(id)) server = p;
+        });
+        if (server) {
+          setLocal(id, { available: server.available !== false, category: server.category });
+        }
+        if (data.categories && data.categories.length) categories = data.categories;
+        if (data.updated) updatedEl.textContent = 'آخر تحديث: ' + data.updated;
+      }
+
+      function saveAvailability(id, available) {
+        var product = productById(id);
+        var before = product ? product.available !== false : true;
+
+        setLocal(id, { available: available });
+        setSaving(id, true);
+        renderProducts();
+
+        post({ action: 'set-availability', hash: authHash, id: id, available: available })
+          .then(function (data) {
+            if (data && data.ok) {
+              setSaving(id, false);
+              mergeServer(id, data);
+              renderProducts();
+              say(available ? 'اتحفظ: المنتج متوفر.' : 'اتحفظ: المنتج غير متوفر ومش هيتطلب.', 'msg-ok');
+            } else if (data && data.auth === false) {
+              setSaving(id, false);
+              lockOut('كلمة السر اتغيرت. اكتبها تاني.');
+            } else {
+              setSaving(id, false);
+              setLocal(id, { available: before });
+              renderProducts();
+              say((data && data.error) || 'التغيير موصلش. رجّعناه زي ما كان، جرّب تاني.', 'msg-error');
+            }
+          })
+          .catch(function () {
+            setSaving(id, false);
+            setLocal(id, { available: before });
+            renderProducts();
+            say('التغيير موصلش. رجّعناه زي ما كان، جرّب تاني.', 'msg-error');
+          });
+      }
+
+      function saveCategoryOf(id, category) {
+        var product = productById(id);
+        var before = product ? String(product.category || '') : '';
+
+        setLocal(id, { category: category });
+        setSaving(id, true);
+        renderProducts();
+
+        post({ action: 'set-category', hash: authHash, id: id, category: category })
+          .then(function (data) {
+            if (data && data.ok) {
+              setSaving(id, false);
+              mergeServer(id, data);
+              renderProducts();
+              say('اتحفظ: التصنيف اتغير.', 'msg-ok');
+            } else if (data && data.auth === false) {
+              setSaving(id, false);
+              lockOut('كلمة السر اتغيرت. اكتبها تاني.');
+            } else {
+              setSaving(id, false);
+              setLocal(id, { category: before });
+              renderProducts();
+              say((data && data.error) || 'التصنيف موصلش. رجّعناه زي ما كان، جرّب تاني.', 'msg-error');
+            }
+          })
+          .catch(function () {
+            setSaving(id, false);
+            setLocal(id, { category: before });
+            renderProducts();
+            say('التصنيف موصلش. رجّعناه زي ما كان، جرّب تاني.', 'msg-error');
+          });
+      }
+
+      function categoryPost(action, extra, okText, apply, revert) {
+        var before = JSON.parse(JSON.stringify(categories));
+        if (apply) apply();
+        renderProducts();
+        say('بنحفظ...', '');
+
+        var body = { action: action, hash: authHash };
+        for (var key in extra) {
+          if (Object.prototype.hasOwnProperty.call(extra, key)) body[key] = extra[key];
+        }
+        post(body)
+          .then(function (data) {
+            if (data && data.ok && data.categories) {
+              categories = data.categories;
+              if (data.products) {
+                var temp = [];
+                products.forEach(function (p) {
+                  if (String(p.id).indexOf('tmp') === 0) temp.push(p);
+                });
+                products = data.products;
+                temp.forEach(function () {});
+              }
+              renderProducts();
+              say(okText, 'msg-ok');
+            } else if (data && data.auth === false) {
+              lockOut('كلمة السر اتغيرت. اكتبها تاني.');
+            } else {
+              categories = before;
+              if (revert) revert();
+              renderProducts();
+              say((data && data.error) || 'الحفظ موصلش. رجّعنا زي ما كان، جرّب تاني.', 'msg-error');
+            }
+          })
+          .catch(function () {
+            categories = before;
+            if (revert) revert();
+            renderProducts();
+            say('الحفظ موصلش. رجّعنا زي ما كان، جرّب تاني.', 'msg-error');
+          });
+      }
+
+      function saveDetails(id, details, btn) {
+        if (busy) return;
+        busy = true;
+        var label = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'بيحفظ...';
+
+        post({ action: 'set-details', hash: authHash, id: id, details: details })
+          .then(function (data) {
+            if (data && data.ok && data.products) {
+              products = data.products;
+              render();
+              renderProducts();
+              updatedEl.textContent = 'آخر تحديث: ' + (data.updated || '—');
+              say(details ? 'التفاصيل اتحفظت.' : 'التفاصيل اتشالت من المنتج.', 'msg-ok');
+            } else if (data && data.auth === false) {
+              lockOut('كلمة السر اتغيرت. اكتبها تاني.');
+            } else {
+              say((data && data.error) || 'التفاصيل موصلتش. جرّب تاني.', 'msg-error');
+            }
+          })
+          .catch(function () {
+            say('التفاصيل موصلتش. جرّب تاني.', 'msg-error');
+          })
+          .then(function () {
+            busy = false;
+            btn.disabled = false;
+            btn.textContent = label;
+          });
+      }
+
+      productsListEl.addEventListener('click', function (event) {
+        var target = event.target;
+
+        var availBtn = target.closest ? target.closest('[data-avail-toggle]') : null;
+        if (availBtn) {
+          var availId = availBtn.getAttribute('data-avail-toggle');
+          var availProduct = null;
+          products.forEach(function (p) {
+            if (String(p.id) === String(availId)) availProduct = p;
+          });
+          var nowAvailable = !(availProduct && availProduct.available !== false);
+          saveAvailability(availId, nowAvailable);
+          return;
+        }
+
+        var openBtn = target.closest ? target.closest('[data-product-details]') : null;
+        if (openBtn) {
+          var openBox = productsListEl.querySelector(
+            '[data-details-box="' + openBtn.getAttribute('data-product-details') + '"]'
+          );
+          if (openBox) {
+            openBox.hidden = !openBox.hidden;
+            if (!openBox.hidden) {
+              var openArea = openBox.querySelector('textarea');
+              if (openArea) openArea.focus();
+            }
+          }
+          return;
+        }
+
+        var clearBtn = target.closest ? target.closest('[data-details-clear]') : null;
+        if (clearBtn) {
+          var clearId = clearBtn.getAttribute('data-details-clear');
+          var clearBox = productsListEl.querySelector('[data-details-box="' + clearId + '"]');
+          if (clearBox) {
+            var clearArea = clearBox.querySelector('textarea');
+            if (clearArea) clearArea.value = '';
+          }
+          saveDetails(clearId, '', clearBtn);
+          return;
+        }
+
+        var saveBtn = target.closest ? target.closest('[data-details-save]') : null;
+        if (saveBtn) {
+          var saveId = saveBtn.getAttribute('data-details-save');
+          var saveBox = productsListEl.querySelector('[data-details-box="' + saveId + '"]');
+          var saveArea = saveBox ? saveBox.querySelector('textarea') : null;
+          if (saveArea) saveDetails(saveId, saveArea.value.trim(), saveBtn);
+          return;
+        }
+
+        var btn = event.target.closest ? event.target.closest('[data-product-del]') : null;
+        if (!btn) return;
+        if (btn.getAttribute('data-confirm') !== '1') {
+          btn.setAttribute('data-confirm', '1');
+          btn.textContent = 'متأكد؟ اضغط تاني';
+          setTimeout(function () {
+            if (btn.getAttribute('data-confirm') === '1') {
+              btn.removeAttribute('data-confirm');
+              btn.textContent = 'احذف المنتج';
+            }
+          }, 5000);
+          return;
+        }
+        deleteProduct(btn.getAttribute('data-product-del'), btn);
+      });
+
+      productsListEl.addEventListener('change', function (event) {
+        var sel = event.target.closest ? event.target.closest('[data-cat-select]') : null;
+        if (!sel) return;
+        saveCategoryOf(sel.getAttribute('data-cat-select'), sel.value);
+      });
+
+      if (catListEl) {
+        catListEl.addEventListener('click', function (event) {
+          var target = event.target;
+
+          var renameBtn = target.closest ? target.closest('[data-cat-rename]') : null;
+          if (renameBtn) {
+            var renameId = renameBtn.getAttribute('data-cat-rename');
+            var found = null;
+            categories.forEach(function (c) {
+              if (String(c.id) === String(renameId)) found = c;
+            });
+            var next = window.prompt('الاسم الجديد للتصنيف', found ? found.name : '');
+            if (next === null) return;
+            next = String(next).trim();
+            if (next.length < 2) {
+              say('الاسم قصير أوي.', 'msg-error');
+              return;
+            }
+            var oldName = found ? found.name : '';
+            categoryPost(
+              'rename-category',
+              { id: renameId, name: next },
+              'اتحفظ: اسم التصنيف اتغير.',
+              function () {
+                categories.forEach(function (c) {
+                  if (String(c.id) === String(renameId)) c.name = next;
+                });
+              },
+              function () {
+                categories.forEach(function (c) {
+                  if (String(c.id) === String(renameId)) c.name = oldName;
+                });
+              }
+            );
+            return;
+          }
+
+          var delBtn = target.closest ? target.closest('[data-cat-del]') : null;
+          if (!delBtn) return;
+          if (delBtn.getAttribute('data-confirm') !== '1') {
+            delBtn.setAttribute('data-confirm', '1');
+            delBtn.textContent = 'متأكد؟ اضغط تاني';
+            setTimeout(function () {
+              if (delBtn.getAttribute('data-confirm') === '1') {
+                delBtn.removeAttribute('data-confirm');
+                delBtn.textContent = 'احذف التصنيف';
+              }
+            }, 5000);
+            return;
+          }
+          var delId = delBtn.getAttribute('data-cat-del');
+          var delIndex = -1;
+          var delItem = null;
+          categories.forEach(function (c, index) {
+            if (String(c.id) === String(delId)) {
+              delIndex = index;
+              delItem = c;
+            }
+          });
+          categoryPost(
+            'delete-category',
+            { id: delId },
+            'اتحفظ: التصنيف اتشال.',
+            function () {
+              categories = categories.filter(function (c) {
+                return String(c.id) !== String(delId);
+              });
+            },
+            function () {
+              if (delItem) categories.splice(delIndex, 0, delItem);
+            }
+          );
+        });
+      }
+
+      if (catForm) {
+        catForm.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var newName = catNameEl.value.trim();
+          if (newName.length < 2) {
+            say('اكتب اسم التصنيف.', 'msg-error');
+            return;
+          }
+          catNameEl.value = '';
+          var tempCat = { id: 'tmp' + new Date().getTime(), name: newName, order: categories.length + 1 };
+          categoryPost(
+            'add-category',
+            { name: newName },
+            'اتحفظ: التصنيف اتضاف.',
+            function () {
+              categories = categories.concat([tempCat]);
+            },
+            function () {}
+          );
+        });
+      }
+
+      function deleteProduct(id, btn) {
+        if (busy) return;
+        busy = true;
+        btn.disabled = true;
+        btn.textContent = 'بيحذف...';
+
+        post({ action: 'delete-product', hash: authHash, id: id })
+          .then(function (data) {
+            if (data && data.ok && data.products) {
+              products = data.products;
+              render();
+              renderProducts();
+              updatedEl.textContent = 'آخر تحديث: ' + (data.updated || '—');
+              say('المنتج اتشال من الموقع.', 'msg-ok');
+            } else if (data && data.auth === false) {
+              lockOut('كلمة السر اتغيرت. اكتبها تاني.');
+            } else {
+              btn.removeAttribute('data-confirm');
+              btn.textContent = 'احذف المنتج';
+              say((data && data.error) || 'الحذف موصلش. جرّب تاني.', 'msg-error');
+            }
+          })
+          .catch(function () {
+            btn.removeAttribute('data-confirm');
+            btn.textContent = 'احذف المنتج';
+            say('الحذف موصلش. جرّب تاني.', 'msg-error');
+          })
+          .then(function () {
+            busy = false;
+            btn.disabled = false;
+          });
+      }
+
+      addForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (busy) return;
+
+        var name = document.getElementById('ap-name').value.trim();
+        var size = document.getElementById('ap-size').value.trim();
+        var specs = document.getElementById('ap-specs').value.trim();
+        var details = document.getElementById('ap-details').value.trim();
+        var price = parseFloat(String(document.getElementById('ap-price').value || '').replace(/[^0-9.]/g, ''));
+
+        if (name.length < 2) {
+          say('اكتب اسم المنتج.', 'msg-error');
+          return;
+        }
+        if (!price || price < 50) {
+          say('اكتب سعر صح (50 أو أكتر).', 'msg-error');
+          return;
+        }
+
+        var tempId = 'tmp' + new Date().getTime();
+        var tempProduct = {
+          id: tempId,
+          name: name,
+          size: size,
+          specs: specs,
+          details: details,
+          price: price,
+          group: groupSel.value,
+          category: catSel && catSel.value ? catSel.value : (categories[0] && categories[0].id) || '',
+          available: true
+        };
+
+        products = products.concat([tempProduct]);
+        setSaving(tempId, true);
+        renderProducts();
+        clearInputs(['ap-name', 'ap-size', 'ap-specs', 'ap-details', 'ap-price']);
+        addBtn.textContent = 'بيحفظ...';
+        say('المنتج ظهر في القائمة، وبنحفظه...', '');
+
+        post({
+          action: 'add-product',
+          hash: authHash,
+          name: name,
+          size: size,
+          specs: specs,
+          details: details,
+          price: price,
+          group: groupSel.value,
+          category: catSel && catSel.value ? catSel.value : ''
+        })
+          .then(function (data) {
+            if (data && data.ok && data.products) {
+              setSaving(tempId, false);
+              products = data.products;
+              render();
+              renderProducts();
+              updatedEl.textContent = 'آخر تحديث: ' + (data.updated || '—');
+              say('اتحفظ: المنتج ظاهر على الموقع.', 'msg-ok');
+            } else if (data && data.auth === false) {
+              setSaving(tempId, false);
+              lockOut('كلمة السر اتغيرت. اكتبها تاني.');
+            } else {
+              setSaving(tempId, false);
+              products = products.filter(function (p) { return String(p.id) !== String(tempId); });
+              renderProducts();
+              document.getElementById('ap-name').value = name;
+              document.getElementById('ap-size').value = size;
+              document.getElementById('ap-specs').value = specs;
+              document.getElementById('ap-details').value = details;
+              document.getElementById('ap-price').value = String(price);
+              say((data && data.error) || 'الإضافة موصلتش. رجّعنا البيانات في الخانات، جرّب تاني.', 'msg-error');
+            }
+          })
+          .catch(function () {
+            setSaving(tempId, false);
+            products = products.filter(function (p) { return String(p.id) !== String(tempId); });
+            renderProducts();
+            document.getElementById('ap-name').value = name;
+            document.getElementById('ap-size').value = size;
+            document.getElementById('ap-specs').value = specs;
+            document.getElementById('ap-details').value = details;
+            document.getElementById('ap-price').value = String(price);
+            say('الإضافة موصلتش. رجّعنا البيانات في الخانات، جرّب تاني.', 'msg-error');
+          })
+          .then(function () {
+            addBtn.textContent = 'أضف المنتج';
+          });
+      });
+
+      // ---------- حفظ الأسعار ----------
+
+      function collect() {
+        var prices = {};
+        var inputs = rowsEl.querySelectorAll('input');
+        for (var i = 0; i < inputs.length; i++) {
+          var input = inputs[i];
+          var raw = String(input.value || '').replace(/[^0-9.]/g, '');
+          var value = parseFloat(raw);
+          if (!raw || isNaN(value)) {
+            input.focus();
+            say('في سعر مش مكتوب صح. اكتب رقم في كل خانة.', 'msg-error');
+            return null;
+          }
+          prices[input.getAttribute('data-id')] = value;
+        }
+        return prices;
+      }
+
+      saveEl.addEventListener('click', function () {
+        if (busy) return;
+        var prices = collect();
+        if (!prices) return;
+
+        busy = true;
+        saveEl.disabled = true;
+        saveEl.textContent = 'بيحفظ...';
+        say('بنحفظ الأسعار...', '');
+
+        post({ action: 'save-prices', hash: authHash, prices: prices })
+          .then(function (data) {
+            if (data && data.ok && data.products) {
+              products = data.products;
+              render();
+              updatedEl.textContent = 'آخر تحديث: ' + (data.updated || '—');
+              say('اتحفظت. الموقع هيعرض الأسعار الجديدة على طول.', 'msg-ok');
+            } else if (data && data.auth === false) {
+              lockOut('كلمة السر اتغيرت. اكتبها تاني.');
+            } else {
+              say((data && data.error) || 'الحفظ موصلش. جرّب تاني.', 'msg-error');
+            }
+          })
+          .catch(function () {
+            say('الحفظ موصلش. جرّب تاني.', 'msg-error');
+          })
+          .then(function () {
+            busy = false;
+            saveEl.disabled = false;
+            saveEl.textContent = 'احفظ الأسعار';
+          });
+      });
+
+      // ---------- تغيير كلمة السر ----------
+
+      var changeForm = document.getElementById('change-form');
+      var changeOpen = document.getElementById('change-open');
+
+      document.getElementById('change-btn').addEventListener('click', function () {
+        changeOpen.hidden = true;
+        changeForm.hidden = false;
+        clearSay();
+      });
+
+      changeForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (busy) return;
+
+        var first = document.getElementById('cp1').value;
+        var second = document.getElementById('cp2').value;
+
+        if (first.length < 8) {
+          say('كلمة السر لازم تكون 8 حروف على الأقل.', 'msg-error');
+          return;
+        }
+        if (first !== second) {
+          say('كلمتين السر مش زي بعض.', 'msg-error');
+          return;
+        }
+
+        busy = true;
+        var btn = document.getElementById('change-save');
+        btn.disabled = true;
+        say('بنغيّر كلمة السر...', '');
+
+        var newSalt = randomSalt();
+        derive(first, newSalt, ITER)
+          .then(function (newHash) {
+            return post({
+              action: 'set-password',
+              salt: newSalt,
+              hash: newHash,
+              iter: ITER,
+              currentHash: authHash
+            }).then(function (data) {
+              clearInputs(['cp1', 'cp2']);
+              if (data && data.ok) {
+                salt = newSalt;
+                authHash = newHash;
+                changeForm.hidden = true;
+                changeOpen.hidden = false;
+                say('اتغيرت كلمة السر.', 'msg-ok');
+              } else if (data && data.auth === false) {
+                lockOut('كلمة السر اتغيرت. اكتبها تاني.');
+              } else {
+                say((data && data.error) || 'مش قادرين نغيّر كلمة السر. جرّب تاني.', 'msg-error');
+              }
+            });
+          })
+          .catch(function () {
+            say('حصل خطأ. جرّب تاني.', 'msg-error');
+          })
+          .then(function () {
+            busy = false;
+            btn.disabled = false;
+          });
+      });
+
+      document.getElementById('lock-now').addEventListener('click', function (ev) {
+        ev.preventDefault();
+        lockOut('');
+      });
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
