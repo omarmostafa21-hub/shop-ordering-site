@@ -1,8 +1,18 @@
 # Shop Ordering Site (demo build)
 
+![The shop catalogue on a phone](docs/shots/1-catalogue.png)
+
 An Arabic RTL ordering website for a small shop: a static front end plus a Google Apps Script backend that emails every order to the shop owner. No framework, no build step, no database.
 
 This is a sanitized demo build of a client project. The phone number, address, email, deployment URL and logo are placeholders, and the prices are sample data. The production build and its full backend stay in a private repo.
+
+## Screens
+
+| Catalogue | Product | Cart | Admin |
+| --- | --- | --- | --- |
+| ![Catalogue](docs/shots/1-catalogue.png) | ![Product](docs/shots/2-product.png) | ![Cart](docs/shots/3-cart.png) | ![Admin](docs/shots/4-admin.png) |
+
+Phone width, from the running page. The admin shot is the password gate; the panel behind it needs the backend.
 
 ## What it does
 
@@ -54,6 +64,7 @@ Open `http://localhost:8000/`. Without a configured endpoint the catalogue rende
 | Path | What it is |
 | --- | --- |
 | `index.html` | Shop page: catalogue, cart, order form, reviews, location |
+| `product.html` | Single product: size, specs, quantity, add to cart |
 | `cart.html` | Cart and checkout |
 | `policies.html` | Returns, warranty, shipping and privacy |
 | `admin/index.html` | Admin panel behind the password gate |
