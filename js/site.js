@@ -129,7 +129,7 @@ var PRODUCT_SHAPES = {};
 
   // رابط صفحة المنتج: الضغط على الصورة أو الاسم بيفتحها
   function productHref(id) {
-    return 'product?id=' + encodeURIComponent(id);
+    return 'product.html?id=' + encodeURIComponent(id);
   }
 
   function mediaMarkup(product, kind) {
